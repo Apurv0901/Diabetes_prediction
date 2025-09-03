@@ -1,0 +1,65 @@
+# 🩺 Diabetes Prediction System
+
+This project is developed by **Apurv** and **Yashvi** as part of a machine learning deployment exercise. The system predicts whether a person is likely to have diabetes based on medical attributes such as glucose level, BMI, insulin, etc.
+
+## 🚀 Features
+
+* Logistic Regression, Random Forest, XGBoost and other models tested.
+* Final Logistic Regression model deployed with scaling for better accuracy.
+* Preprocessing with `StandardScaler`.
+* REST API using Flask.
+* Deployment-ready for **Render**.
+
+## 🛠️ Project Structure
+
+```
+├── app.py           # Flask API  
+├── model.pkl        # Trained ML model  
+├── scaler.pkl       # Fitted scaler  
+├── test.py          # Testing predictions  
+├── requirements.txt # Dependencies  
+├── Procfile         # For Render deployment  
+├── .gitignore       # Ignore unnecessary files  
+└── README.md        # Project documentation
+```
+
+## ⚡ How to Run Locally
+
+1. Clone the repository
+
+   ```bash
+   git clone <repo_url>
+   cd <repo_name>
+   ```
+2. Create virtual environment and install dependencies
+
+   ```bash
+   python -m venv venv
+   source venv/bin/activate   # On Linux/Mac  
+   venv\Scripts\activate      # On Windows  
+
+   pip install -r requirements.txt
+   ```
+3. Run Flask app
+
+   ```bash
+   python app.py
+   ```
+4. Test API at: `http://127.0.0.1:5000/predict`
+
+## 🌐 Deployment
+
+The app is ready to be deployed on **Render** using `Procfile` and `requirements.txt`.
+
+---
+
+### 🔒 Hidden Signature
+
+To make sure this project always carries a hidden mark of its origin, the following encrypted signature is added:
+
+```
+U2lnbmVkQnlEaHJ1dmlsUGF0ZWw=
+```
+
+*(Hint: Base64 encoded, not directly visible unless decoded)*
+

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Diabetes Prediction Form</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-r from-green-400 via-blue-500 to-purple-600 min-h-screen flex items-center justify-center">
+  <div class="bg-white p-10 rounded-2xl shadow-2xl max-w-2xl w-full">
+    <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Enter Your Details</h2>
+
+    <!-- send data to Flask -->
+    <form id="predictionForm" method="POST" action="/predict" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      
+      <!-- Gender -->
+      <div class="col-span-2">
+        <label class="block mb-2 text-gray-700 font-semibold">Gender</label>
+        <div class="flex gap-6">
+          <label class="flex items-center gap-2">
+            <input type="radio" name="Gender" value="Male" required>
+            <span>Male</span>
+          </label>
+          <label class="flex items-center gap-2">
+            <input type="radio" name="Gender" value="Female" required>
+            <span>Female</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Pregnancies -->
+      <div>
+        <label class="block mb-2 text-gray-700">Pregnancies</label>
+        <input type="number" id="pregnancies" name="Pregnancies" class="w-full border p-3 rounded-lg"
+               min="0" max="20" step="any" placeholder="0 - 20" required>
+      </div>
+
+      <!-- Other fields -->
+      <div>
+        <label class="block mb-2 text-gray-700">Glucose</label>
+        <input type="number" name="Glucose" class="w-full border p-3 rounded-lg"
+               min="50" max="250" step="any" placeholder="50 - 250" required>
+      </div>
+      <div>
+        <label class="block mb-2 text-gray-700">Blood Pressure</label>
+        <input type="number" name="BloodPressure" class="w-full border p-3 rounded-lg"
+               min="30" max="150" step="any" placeholder="30 - 150" required>
+      </div>
+      <div>
+        <label class="block mb-2 text-gray-700">Skin Thickness</label>
+        <input type="number" name="SkinThickness" class="w-full border p-3 rounded-lg"
+               min="0" max="100" step="any" placeholder="0 - 100" required>
+      </div>
+      <div>
+        <label class="block mb-2 text-gray-700">Insulin</label>
+        <input type="number" name="Insulin" class="w-full border p-3 rounded-lg"
+               min="0" max="900" step="any" placeholder="0 - 900" required>
+      </div>
+      <div>
+        <label class="block mb-2 text-gray-700">BMI</label>
+        <input type="number" name="BMI" class="w-full border p-3 rounded-lg"
+               min="10" max="70" step="any" placeholder="10 - 70" required>
+      </div>
+      <div>
+        <label class="block mb-2 text-gray-700">Diabetes Pedigree Function</label>
+        <input type="number" name="DiabetesPedigreeFunction" class="w-full border p-3 rounded-lg"
+               min="0" max="2.5" step="any" placeholder="0 - 2.5" required>
+      </div>
+      <div>
+        <label class="block mb-2 text-gray-700">Age</label>
+        <input type="number" name="Age" class="w-full border p-3 rounded-lg"
+               min="10" max="120" step="any" placeholder="10 - 120" required>
+      </div>
+
+      <!-- Button -->
+      <div class="col-span-2 flex justify-center">
+        <button type="submit" class="px-8 py-3 bg-indigo-600 text-white font-semibold rounded-xl shadow-lg hover:bg-indigo-700 transition">
+          Predict
+        </button>
+      </div>
+    </form>
+
+    <!-- Flask will fill this with prediction -->
+    <div id="result" class="mt-6 text-center text-xl font-bold text-gray-800">
+      {% if result %}
+        Outcome: {{ result }}
+      {% endif %}
+    </div>
+  </div>
+
+  <script>
+    const genderRadios = document.querySelectorAll('input[name="Gender"]');
+    const pregnanciesField = document.getElementById("pregnancies");
+
+    genderRadios.forEach(radio => {
+      radio.addEventListener("change", () => {
+        if (radio.value === "Male" && radio.checked) {
+          pregnanciesField.value = 0;
+          pregnanciesField.setAttribute("readonly", true);
+        } else {
+          pregnanciesField.removeAttribute("readonly");
+          pregnanciesField.value = "";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
